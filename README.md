@@ -13,7 +13,9 @@ cd c:\_CursorProjects\ConvertForVTB
 node convert_otchet.mjs
 ```
 
-Скрипт читает **`otchet (45).xls`** из той же папки, что и сам скрипт.
+Скрипт читает **`otchet (45).xls`** из той же папки, что и сам скрипт (или путь из константы `INPUT`).
+
+Файлы **`6315622422_*.txt`** и **`*.xls`** не коммитятся в Git (`.gitignore`): это результат работы скрипта и исходный отчёт с персональными данными; положите `.xls` локально перед запуском.
 
 ## Выходной файл
 
@@ -49,3 +51,36 @@ node convert_otchet.mjs
 ```text
 1139307141;Байгушова Анна Николаевна;г.Самара просека.6-я д.26 кв.138;0514;-0,07
 ```
+
+## Публикация на GitHub
+
+Локально уже выполнены `git init` и первый коммит на ветке **`main`**. Чтобы отправить код на GitHub:
+
+1. Установите имя и email для подписи коммитов (если ещё не заданы глобально):
+
+   ```powershell
+   git config --global user.name "Ваше имя"
+   git config --global user.email "your@email.com"
+   ```
+
+2. Войдите в аккаунт GitHub через CLI (откроется браузер или запросит токен):
+
+   ```powershell
+   & "C:\Program Files\GitHub CLI\gh.exe" auth login
+   ```
+
+3. Создайте репозиторий и выполните push (имя репозитория замените при необходимости):
+
+   ```powershell
+   cd c:\_CursorProjects\ConvertForVTB
+   & "C:\Program Files\GitHub CLI\gh.exe" repo create ConvertForVTB --public --source=. --remote=origin --push --description "Конвертер отчёта задолженности в формат загрузки ВТБ"
+   ```
+
+Если репозиторий уже создан на сайте GitHub:
+
+```powershell
+git remote add origin https://github.com/ВАШ_ЛОГИН/ConvertForVTB.git
+git push -u origin main
+```
+
+Вместо интерактивного входа можно задать переменную **`GH_TOKEN`** с [личным токеном](https://github.com/settings/tokens) (scope `repo`).
