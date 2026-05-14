@@ -1,5 +1,5 @@
 /**
- * Преобразует отчёт (HTML как .xls) в файл для ВТБ: CSV с ';', без BOM.
+ * vtb-debt-export — отчёт (HTML как .xls) → файл для ВТБ (CSV ';', UTF-8).
  */
 import fs from "fs";
 import path from "path";

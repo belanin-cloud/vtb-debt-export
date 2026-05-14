@@ -1,6 +1,6 @@
-# ConvertForVTB
+# vtb-debt-export
 
-Преобразование отчёта ведомости задолженности (файл с расширением `.xls`, фактически HTML-таблица) в текстовый файл для загрузки в ВТБ.
+Конвертер ведомости задолженности (`.xls` как HTML-таблица) в текстовый файл для загрузки в ВТБ.
 
 ## Требования
 
@@ -9,9 +9,11 @@
 ## Запуск
 
 ```powershell
-cd c:\_CursorProjects\ConvertForVTB
+cd <каталог репозитория>
 node convert_otchet.mjs
 ```
+
+Если локальная папка всё ещё называется `ConvertForVTB`, используйте её путь или переименуйте каталог в `vtb-debt-export`, когда IDE не держит его открытым.
 
 Скрипт читает **`otchet (45).xls`** из той же папки, что и сам скрипт (или путь из константы `INPUT`).
 
@@ -72,14 +74,14 @@ node convert_otchet.mjs
 3. Создайте репозиторий и выполните push (имя репозитория замените при необходимости):
 
    ```powershell
-   cd c:\_CursorProjects\ConvertForVTB
-   & "C:\Program Files\GitHub CLI\gh.exe" repo create ConvertForVTB --public --source=. --remote=origin --push --description "Конвертер отчёта задолженности в формат загрузки ВТБ"
+   cd <каталог репозитория>
+   & "C:\Program Files\GitHub CLI\gh.exe" repo create vtb-debt-export --public --source=. --remote=origin --push --description "Конвертер отчёта задолженности в формат загрузки ВТБ"
    ```
 
 Если репозиторий уже создан на сайте GitHub:
 
 ```powershell
-git remote add origin https://github.com/ВАШ_ЛОГИН/ConvertForVTB.git
+git remote add origin https://github.com/ВАШ_ЛОГИН/vtb-debt-export.git
 git push -u origin main
 ```
 
