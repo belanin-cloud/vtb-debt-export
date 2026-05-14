@@ -6,7 +6,6 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
-const INPUT = path.join(DIR, "otchet (45).xls");
 const COMPANY = 'ООО "Самара Секьюрити Сервис"';
 const EXCLUDE_SERVICE = "Обслуживание охранной сигнализации";
 const OUT_PREFIX = "6315622422_40702810254400007263_000_";
@@ -62,7 +61,31 @@ function escapeCsv(field, delim) {
   return s;
 }
 
+/** Самый свежий по дате изменения `.xls` в каталоге (HTML, сохранённый как Excel). */
+function newestXlsInDir(dir) {
+  let bestPath = null;
+  let bestMtime = -Infinity;
+  for (const name of fs.readdirSync(dir)) {
+    if (path.extname(name).toLowerCase() !== ".xls") continue;
+    const full = path.join(dir, name);
+    const st = fs.statSync(full);
+    if (!st.isFile()) continue;
+    const t = st.mtimeMs;
+    if (t > bestMtime) {
+      bestMtime = t;
+      bestPath = full;
+    }
+  }
+  return bestPath;
+}
+
 function main() {
+  const INPUT = newestXlsInDir(DIR);
+  if (!INPUT) {
+    console.error(`В папке со скриптом нет файлов .xls: ${DIR}`);
+    process.exit(1);
+  }
+  console.log(`Входной файл: ${path.basename(INPUT)}`);
   const html = fs.readFileSync(INPUT, "utf8");
   const all = parseRows(html);
   const wide = all.filter((r) => r.length >= 17);
